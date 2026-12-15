@@ -1,0 +1,206 @@
+/* AOU AI Campus Assistant — file purpose
+ * Tailwind + design tokens for light/dark themes, spacing, typography and RTL.
+ * Arabic falls back to Readex Pro; the RTL block below forces the Arabic face.
+ */
+
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-success: #0F9F8A;
+  --color-warning: #B1632B;
+  --color-error: #BA1A1A;
+
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-secondary: #F7F8FA;
+  --color-light-surface-elevated: #FFFFFF;
+  --color-light-on-surface: #1F1F1F;
+  --color-light-on-surface-muted: #5F6368;
+  --color-light-outline: #E5E7EB;
+  --color-light-primary: #0B4C8C;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-accent: #0F9F8A;
+  --color-light-on-accent: #00201B;
+  --color-light-accent-soft: #E8F6F2;
+  --color-light-on-accent-soft: #00382F;
+
+  --color-dark-surface: #131314;
+  --color-dark-surface-secondary: #1A1A1C;
+  --color-dark-surface-elevated: #1E1F20;
+  --color-dark-on-surface: #E8EAED;
+  --color-dark-on-surface-muted: #9AA0A6;
+  --color-dark-outline: #2D2F31;
+  --color-dark-primary: #6EA8D8;
+  --color-dark-on-primary: #001C3B;
+  --color-dark-accent: #46E0C0;
+  --color-dark-on-accent: #00201B;
+  --color-dark-accent-soft: #00382F;
+  --color-dark-on-accent-soft: #82F7DE;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-gutter-2xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-desktop: 24px;
+  --spacing-page-mobile: 16px;
+
+  --font-display: "Inter", "Readex Pro", "IBM Plex Sans Arabic", sans-serif;
+  --font-headline: "Inter", "Readex Pro", "IBM Plex Sans Arabic", sans-serif;
+  --font-title: "Inter", "Readex Pro", "IBM Plex Sans Arabic", sans-serif;
+  --font-body: "Inter", "Readex Pro", "IBM Plex Sans Arabic", sans-serif;
+  --font-label: "Inter", "Readex Pro", "IBM Plex Sans Arabic", sans-serif;
+
+  --transition-duration-state-change: 120ms;
+  --transition-duration-surface-enter: 200ms;
+  --transition-duration-surface-exit: 150ms;
+
+  --transition-timing-function-state-change: ease-out;
+  --transition-timing-function-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --transition-timing-function-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+@layer utilities {
+  .text-display-lg {
+    font-size: 38px;
+    line-height: 44px;
+    letter-spacing: -0.5px;
+    font-weight: 500;
+  }
+  .text-display-lg-mobile {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.25px;
+    font-weight: 500;
+  }
+  .text-headline-md {
+    font-size: 22px;
+    line-height: 28px;
+    letter-spacing: -0.25px;
+    font-weight: 600;
+  }
+  .text-title-md {
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.1px;
+    font-weight: 600;
+  }
+  .text-body-lg {
+    font-size: 16px;
+    line-height: 26px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-md {
+    font-size: 15px;
+    line-height: 22px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-label-lg {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    font-weight: 500;
+  }
+  .text-label-sm {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.1px;
+    font-weight: 500;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.prompt-radial-glow {
+  background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(15, 159, 138, 0.10) 0%, rgba(11, 76, 140, 0.06) 45%, transparent 72%);
+}
+.dark .prompt-radial-glow {
+  background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(70, 224, 192, 0.10) 0%, rgba(110, 168, 216, 0.06) 45%, transparent 72%);
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+#root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.corner-mint-tint {
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(15, 159, 138, 0.11) 0%, transparent 40%),
+    radial-gradient(circle at 0% 100%, rgba(11, 76, 140, 0.055) 0%, transparent 42%);
+}
+.dark .corner-mint-tint {
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(70, 224, 192, 0.10) 0%, transparent 40%),
+    radial-gradient(circle at 0% 100%, rgba(110, 168, 216, 0.055) 0%, transparent 42%);
+}
+
+[dir="rtl"] body,
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] p,
+[dir="rtl"] button,
+[dir="rtl"] a,
+[dir="rtl"] textarea,
+[dir="rtl"] input,
+[dir="rtl"] select {
+  font-family: 'Readex Pro', 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.typing-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: currentColor;
+  color: #0f9f8a;
+  animation: typing-bounce 1s infinite ease-in-out;
+}
+
+.dark .typing-dot {
+  color: #46e0c0;
+}
+
+@keyframes typing-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
