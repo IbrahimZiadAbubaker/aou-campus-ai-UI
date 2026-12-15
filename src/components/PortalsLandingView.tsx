@@ -106,7 +106,7 @@ export const PortalsLandingView: React.FC<PortalsLandingViewProps> = ({
   ];
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-light-surface dark:bg-dark-surface corner-mint-tint">
+    <div className="min-h-dvh flex flex-col justify-between bg-light-surface dark:bg-dark-surface corner-mint-tint">
       <header className="w-full border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
         <div className="px-page-mobile md:px-gutter-xl h-14 flex items-center justify-between gap-gutter-sm">
           <div className="flex items-center gap-gutter-sm md:gap-gutter-md min-w-0">
@@ -214,3 +214,4 @@ export const PortalsLandingView: React.FC<PortalsLandingViewProps> = ({
     </div>
   );
 };
+

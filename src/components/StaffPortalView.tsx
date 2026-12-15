@@ -104,7 +104,7 @@ export const StaffPortalView: React.FC<StaffPortalViewProps> = ({
   const todaysSchedule = (dashboard?.schedule ?? []).filter((row) => row.dayOfWeek === todayDow);
 
   return (
-    <div className="flex-1 min-w-0 flex flex-col justify-between h-screen overflow-y-auto bg-light-surface dark:bg-dark-surface corner-mint-tint">
+    <div className="flex-1 min-w-0 flex flex-col justify-between h-dvh overflow-y-auto bg-light-surface dark:bg-dark-surface corner-mint-tint">
       {/* Top Bar */}
       <header className="sticky top-0 z-20 w-full border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
         <div className="px-page-mobile md:px-gutter-xl h-14 flex items-center justify-between gap-gutter-sm">
@@ -241,3 +241,4 @@ export const StaffPortalView: React.FC<StaffPortalViewProps> = ({
     </div>
   );
 };
+

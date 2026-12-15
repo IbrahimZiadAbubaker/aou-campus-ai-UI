@@ -225,7 +225,7 @@ export const AdminHitlView: React.FC<AdminHitlViewProps> = ({
   };
 
   return (
-    <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto lg:overflow-hidden bg-light-surface dark:bg-dark-surface corner-mint-tint">
+    <div className="flex-1 min-w-0 flex flex-col h-dvh overflow-y-auto lg:overflow-hidden bg-light-surface dark:bg-dark-surface corner-mint-tint">
       {/* Top Bar */}
       <header className="sticky top-0 z-20 w-full bg-light-surface dark:bg-dark-surface border-b border-light-outline dark:border-dark-outline">
         <div className="px-page-mobile md:px-gutter-xl h-14 flex items-center justify-between gap-gutter-sm">
@@ -763,3 +763,4 @@ export const AdminHitlView: React.FC<AdminHitlViewProps> = ({
     </div>
   );
 };
+

@@ -107,7 +107,7 @@ export const SignInView: React.FC<SignInViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-light-surface dark:bg-dark-surface corner-mint-tint">
+    <div className="min-h-dvh flex flex-col justify-between bg-light-surface dark:bg-dark-surface corner-mint-tint">
       {/* Shared app header */}
       <header className="sticky top-0 z-20 w-full border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
         <div className="px-page-mobile md:px-gutter-xl h-14 flex items-center justify-between gap-gutter-sm">
@@ -265,3 +265,4 @@ export const SignInView: React.FC<SignInViewProps> = ({
     </div>
   );
 };
+

@@ -829,7 +829,7 @@ export default function App() {
   }
 
   return (
-    <div className="h-screen overflow-hidden flex bg-light-surface dark:bg-dark-surface corner-mint-tint">
+    <div className="h-dvh overflow-hidden flex bg-light-surface dark:bg-dark-surface corner-mint-tint">
       <WorkspaceSidebar
         lang={lang}
         isCollapsed={isCollapsed}
@@ -854,7 +854,7 @@ export default function App() {
       />
 
       {activePortal === 'public' && (
-        <div className="flex-1 min-w-0 flex flex-col justify-between h-screen overflow-y-auto bg-light-surface dark:bg-dark-surface corner-mint-tint">
+        <div className="flex-1 min-w-0 flex flex-col justify-between h-dvh overflow-y-auto bg-light-surface dark:bg-dark-surface corner-mint-tint">
           {/* Compact Top Bar */}
           <header className="sticky top-0 z-20 w-full border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
             <div className="px-page-mobile md:px-gutter-xl h-14 flex items-center justify-between gap-gutter-sm">
@@ -1019,3 +1019,4 @@ export default function App() {
     </div>
   );
 }
+

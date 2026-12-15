@@ -383,7 +383,7 @@ export const WorkspaceSidebar: React.FC<WorkspaceSidebarProps> = ({
       {/* Desktop Sticky Sidebar */}
       <aside
         aria-label="Workspace navigation"
-        className={`hidden md:flex sticky top-0 h-screen ${
+        className={`hidden md:flex sticky top-0 h-dvh ${
           isCollapsed ? 'w-[72px] py-gutter-lg items-center' : 'w-[260px]'
         } flex-shrink-0 flex-col justify-between bg-light-surface-secondary dark:bg-dark-surface-secondary border-e border-light-outline dark:border-dark-outline z-30 transition-[width] duration-surface-enter`}
       >
@@ -399,7 +399,7 @@ export const WorkspaceSidebar: React.FC<WorkspaceSidebarProps> = ({
       )}
       <aside
         aria-label="Mobile workspace navigation"
-        className={`fixed top-0 ${isRtl ? 'right-0 border-l' : 'left-0 border-r'} z-40 h-screen w-[260px] flex flex-col justify-between bg-light-surface-secondary dark:bg-dark-surface-secondary border-light-outline dark:border-dark-outline transition-transform duration-surface-enter ease-surface-enter md:hidden ${
+        className={`fixed top-0 ${isRtl ? 'right-0 border-l' : 'left-0 border-r'} z-40 h-dvh w-[260px] flex flex-col justify-between bg-light-surface-secondary dark:bg-dark-surface-secondary border-light-outline dark:border-dark-outline transition-transform duration-surface-enter ease-surface-enter md:hidden ${
           mobileOpen
             ? 'translate-x-0'
             : isRtl
@@ -412,4 +412,5 @@ export const WorkspaceSidebar: React.FC<WorkspaceSidebarProps> = ({
     </>
   );
 };
+
 

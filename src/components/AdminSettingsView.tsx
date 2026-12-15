@@ -128,7 +128,7 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
   };
 
   return (
-    <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto bg-light-surface dark:bg-dark-surface corner-mint-tint">
+    <div className="flex-1 min-w-0 flex flex-col h-dvh overflow-y-auto bg-light-surface dark:bg-dark-surface corner-mint-tint">
       <header className="sticky top-0 z-20 w-full border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
         <div className="px-page-mobile md:px-gutter-xl h-14 flex items-center justify-between gap-gutter-sm">
           <div className="flex items-center gap-gutter-xs min-w-0">
@@ -323,3 +323,4 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
     </div>
   );
 };
+
