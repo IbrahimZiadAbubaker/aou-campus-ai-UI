@@ -238,7 +238,7 @@ export const AdminHitlView: React.FC<AdminHitlViewProps> = ({
               className="inline-flex items-center justify-center w-11 h-11 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
             >
               <span className="material-symbols-outlined text-[22px]">
-                {isRtl ? 'arrow_forward' : 'arrow_back'}
+              {isRtl ? 'chevron_right' : 'chevron_left'}
               </span>
             </button>
             <button
@@ -763,4 +763,3 @@ export const AdminHitlView: React.FC<AdminHitlViewProps> = ({
     </div>
   );
 };
-

@@ -25,6 +25,8 @@ interface ChatThreadAreaProps {
   restartsRemaining?: number;
   /** Public portal only: starts a fresh session after the timer expires. */
   onNewSession?: () => void;
+  /** Hides the introductory assistant text on small screens. */
+  hideWelcomeOnMobile?: boolean;
 }
 
 /**
@@ -44,6 +46,7 @@ export const ChatThreadArea: React.FC<ChatThreadAreaProps> = ({
   sessionRemainingSeconds,
   restartsRemaining,
   onNewSession,
+  hideWelcomeOnMobile = false,
 }) => {
   const t = UI_COPY[lang];
   const isRtl = lang === 'ar';
@@ -56,6 +59,7 @@ export const ChatThreadArea: React.FC<ChatThreadAreaProps> = ({
   const [input, setInput] = useState('');
   const [activeSource, setActiveSource] = useState<SourceRef | null>(null);
   const [isListening, setIsListening] = useState(false);
+  const [voiceError, setVoiceError] = useState<string | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -88,10 +92,12 @@ export const ChatThreadArea: React.FC<ChatThreadAreaProps> = ({
     };
     const Recognition = w.SpeechRecognition || w.webkitSpeechRecognition;
     if (!Recognition) {
+      setVoiceError(isRtl ? 'الإدخال الصوتي غير مدعوم في هذا المتصفح.' : 'Voice input is not supported in this browser.');
       setInput((prev) => prev || '');
       textareaRef.current?.focus();
       return;
     }
+    setVoiceError(null);
     const rec = new Recognition();
     rec.lang = lang === 'ar' ? 'ar-KW' : 'en-US';
     rec.interimResults = false;
@@ -103,16 +109,24 @@ export const ChatThreadArea: React.FC<ChatThreadAreaProps> = ({
       }
     };
     rec.onend = () => setIsListening(false);
-    rec.onerror = () => setIsListening(false);
-    rec.start();
+    rec.onerror = () => {
+      setIsListening(false);
+      setVoiceError(isRtl ? 'تعذر تشغيل الميكروفون.' : 'Could not start the microphone.');
+    };
+    try {
+      rec.start();
+    } catch {
+      setIsListening(false);
+      setVoiceError(isRtl ? 'تعذر تشغيل الميكروفون.' : 'Could not start the microphone.');
+    }
   };
 
   return (
     <>
       <div className="flex-1 flex flex-col justify-between">
-        <div className="w-full max-w-[760px] mx-auto px-page-mobile md:px-0 py-gutter-xl flex flex-col gap-gutter-xl">
+        <div className="w-full max-w-[760px] mx-auto px-page-mobile md:px-0 py-gutter-md md:py-gutter-xl flex flex-col gap-gutter-lg md:gap-gutter-xl">
           {/* Assistant Welcome Message */}
-          <div className="flex flex-col gap-gutter-md">
+          <div className={`${hideWelcomeOnMobile ? 'hidden md:flex' : 'flex'} flex-col gap-gutter-md`}>
             <div className="flex items-start gap-gutter-md">
               <span
                 className="mt-2 w-2.5 h-2.5 rounded-full bg-light-accent dark:bg-dark-accent flex-shrink-0"
@@ -156,7 +170,11 @@ export const ChatThreadArea: React.FC<ChatThreadAreaProps> = ({
                   />
 
                   {msg.escalated && (
-                    <div className="flex items-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-accent-soft dark:bg-dark-accent-soft text-light-on-accent-soft dark:text-dark-on-accent-soft font-label text-label-sm">
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      className="flex items-start gap-gutter-sm px-gutter-md py-2 rounded bg-light-accent-soft dark:bg-dark-accent-soft text-light-on-accent-soft dark:text-dark-on-accent-soft font-label text-label-sm"
+                    >
                       <span className="material-symbols-outlined text-[16px]">fact_check</span>
                       <span>{msg.escalationReason || t.escalatedNotice}</span>
                     </div>
@@ -295,6 +313,11 @@ export const ChatThreadArea: React.FC<ChatThreadAreaProps> = ({
                 {isRtl ? 'يتم الاستماع… تحدث الآن' : 'Listening… speak now'}
               </div>
             )}
+            {voiceError && (
+              <p className="text-center font-label text-label-sm text-error" role="alert">
+                {voiceError}
+              </p>
+            )}
             <form
               onSubmit={handleSubmit}
               className="w-full bg-light-surface dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline rounded-lg p-gutter-sm md:p-gutter-md flex items-end gap-gutter-xs md:gap-gutter-sm focus-within:border-light-primary dark:focus-within:border-dark-primary transition-colors duration-state-change"
@@ -330,7 +353,7 @@ export const ChatThreadArea: React.FC<ChatThreadAreaProps> = ({
                   disabled={sessionExpired}
                   aria-label={isListening ? 'Stop microphone' : 'Use microphone'}
                   aria-pressed={isListening}
-                  className={`hidden sm:inline-flex items-center justify-center w-11 h-11 rounded transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary ${
+                  className={`inline-flex items-center justify-center w-11 h-11 rounded transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary ${
                     isListening
                       ? 'bg-light-accent-soft dark:bg-dark-accent-soft text-light-accent dark:text-dark-accent animate-pulse'
                       : 'text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface'

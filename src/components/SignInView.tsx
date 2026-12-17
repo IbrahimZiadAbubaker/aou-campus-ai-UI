@@ -120,7 +120,7 @@ export const SignInView: React.FC<SignInViewProps> = ({
               className="inline-flex items-center justify-center w-11 h-11 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
             >
               <span className="material-symbols-outlined text-[22px]">
-                {isRtl ? 'arrow_forward' : 'arrow_back'}
+                {isRtl ? 'chevron_right' : 'chevron_left'}
               </span>
             </button>
             <span className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface truncate">
@@ -265,4 +265,3 @@ export const SignInView: React.FC<SignInViewProps> = ({
     </div>
   );
 };
-

@@ -13,6 +13,7 @@ interface TopActionsProps {
   isDark: boolean;
   onToggleTheme: () => void;
   onToggleLang: () => void;
+  onHome?: () => void;
   onSignIn?: () => void;
   onSignOut?: () => void | Promise<void>;
 }
@@ -25,6 +26,7 @@ export const TopActions: React.FC<TopActionsProps> = ({
   isDark,
   onToggleTheme,
   onToggleLang,
+  onHome,
   onSignIn,
   onSignOut,
 }) => {
@@ -42,6 +44,18 @@ export const TopActions: React.FC<TopActionsProps> = ({
 
   return (
     <div className="flex items-center gap-gutter-xs flex-shrink-0">
+      {onHome && (
+        <button
+          type="button"
+          onClick={onHome}
+          aria-label="Back to home"
+          title="Home"
+          className="inline-flex items-center justify-center w-11 h-11 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+        >
+          <span className="material-symbols-outlined text-[20px]">home</span>
+        </button>
+      )}
+
       <button
         type="button"
         onClick={onToggleLang}
@@ -78,7 +92,7 @@ export const TopActions: React.FC<TopActionsProps> = ({
         <button
           type="button"
           onClick={onSignIn}
-          className="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded text-light-primary dark:text-dark-primary hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-sm md:text-label-lg whitespace-nowrap transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+          className="inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded-lg bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm md:text-label-lg whitespace-nowrap transition-opacity duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2"
         >
           {t.signIn}
         </button>

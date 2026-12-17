@@ -82,6 +82,7 @@ export const StaffPortalView: React.FC<StaffPortalViewProps> = ({
   const displayName = isRtl
     ? profile?.full_name_ar || profile?.full_name_en
     : profile?.full_name_en || profile?.full_name_ar;
+  const shortName = displayName?.trim().split(/\s+/)[0] ?? '';
   const days = isRtl ? DAYS_AR : DAYS_EN;
   const sectionsCount = dashboard?.sections.length ?? 0;
   const studentCount = dashboard?.studentCount ?? 0;
@@ -104,7 +105,7 @@ export const StaffPortalView: React.FC<StaffPortalViewProps> = ({
   const todaysSchedule = (dashboard?.schedule ?? []).filter((row) => row.dayOfWeek === todayDow);
 
   return (
-    <div className="flex-1 min-w-0 flex flex-col justify-between h-dvh overflow-y-auto bg-light-surface dark:bg-dark-surface corner-mint-tint">
+    <div className="flex-1 min-w-0 flex flex-col h-dvh overflow-y-auto bg-light-surface dark:bg-dark-surface corner-mint-tint">
       {/* Top Bar */}
       <header className="sticky top-0 z-20 w-full border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
         <div className="px-page-mobile md:px-gutter-xl h-14 flex items-center justify-between gap-gutter-sm">
@@ -135,51 +136,67 @@ export const StaffPortalView: React.FC<StaffPortalViewProps> = ({
 
       {/* Content Column + Shared Chat Shell */}
       <main className="flex-1 w-full flex flex-col">
-        <div className="w-full max-w-[760px] mx-auto px-page-mobile md:px-0 pt-gutter-xl md:pt-gutter-2xl pb-gutter-lg flex flex-col gap-gutter-xl">
+        <div className="w-full max-w-[760px] mx-auto px-page-mobile md:px-0 pt-gutter-md md:pt-gutter-2xl pb-gutter-sm md:pb-gutter-lg flex flex-col gap-gutter-md md:gap-gutter-xl">
           {/* Section 1: Greeting, Three Summary Cards, and Today List */}
-        <section aria-label="Faculty overview and today's schedule" className="flex flex-col gap-gutter-xl">
+        <section aria-label="Faculty overview and today's schedule" className="flex flex-col gap-gutter-md md:gap-gutter-xl">
           <div className="flex flex-col gap-gutter-xs">
-            <h1 className="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface">
-              {displayName
-                ? isRtl
-                  ? `مرحباً، ${displayName}`
-                  : `Welcome, ${displayName}`
-                : isRtl
-                ? 'مرحباً'
-                : 'Welcome'}
+            <h1 className="font-display text-headline-md md:text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface">
+              <span className="md:hidden">
+                {shortName
+                  ? isRtl
+                    ? `مرحباً، ${shortName}`
+                    : `Welcome, ${shortName}`
+                  : isRtl
+                  ? 'مرحباً'
+                  : 'Welcome'}
+              </span>
+              <span className="hidden md:inline">
+                {displayName
+                  ? isRtl
+                    ? `مرحباً، ${displayName}`
+                    : `Welcome, ${displayName}`
+                  : isRtl
+                  ? 'مرحباً'
+                  : 'Welcome'}
+              </span>
             </h1>
-            <p className="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">
-              {profile?.email || t.staffSubline}
-              {dashboard?.facultyName ? ` · ${dashboard.facultyName}` : ''}
+            <p className="font-body text-label-sm md:text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">
+              <span className="md:hidden">
+                {dashboard?.facultyName || t.staffSubline}
+              </span>
+              <span className="hidden md:inline">
+                {profile?.email || t.staffSubline}
+                {dashboard?.facultyName ? ` · ${dashboard.facultyName}` : ''}
+              </span>
             </p>
           </div>
 
           {dataError && <p className="font-label text-label-sm text-error">{dataError}</p>}
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm md:gap-gutter-lg items-stretch">
-            <div className="h-full bg-light-surface dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md md:p-gutter-lg flex flex-row md:flex-col items-center md:items-start justify-between gap-gutter-sm">
+          <div className="grid grid-cols-3 gap-gutter-xs md:gap-gutter-lg items-stretch">
+            <div className="h-full bg-light-surface dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline rounded-lg p-gutter-sm md:p-gutter-lg flex flex-col items-start justify-between gap-gutter-xs md:gap-gutter-sm">
               <span className="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
                 {t.sectionsLabel}
               </span>
-              <span className="font-headline text-title-md md:text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <span className="font-headline text-label-lg md:text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
                 {sectionsCount} {isRtl ? 'هذا الفصل' : 'this term'}
               </span>
             </div>
 
-            <div className="h-full bg-light-surface dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md md:p-gutter-lg flex flex-row md:flex-col items-center md:items-start justify-between gap-gutter-sm">
+            <div className="h-full bg-light-surface dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline rounded-lg p-gutter-sm md:p-gutter-lg flex flex-col items-start justify-between gap-gutter-xs md:gap-gutter-sm">
               <span className="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
                 {t.studentsLabel}
               </span>
-              <span className="font-headline text-title-md md:text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <span className="font-headline text-label-lg md:text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
                 {studentCount} {isRtl ? 'مسجل' : 'enrolled'}
               </span>
             </div>
 
-            <div className="h-full bg-light-surface dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md md:p-gutter-lg flex flex-row md:flex-col items-center md:items-start justify-between gap-gutter-sm">
+            <div className="h-full bg-light-surface dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline rounded-lg p-gutter-sm md:p-gutter-lg flex flex-col items-start justify-between gap-gutter-xs md:gap-gutter-sm">
               <span className="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
                 {t.adviseesLabel}
               </span>
-              <span className="font-headline text-title-md md:text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <span className="font-headline text-label-lg md:text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
                 {adviseeCount}
               </span>
             </div>
@@ -205,7 +222,7 @@ export const StaffPortalView: React.FC<StaffPortalViewProps> = ({
               {todaysSchedule.slice(0, 6).map((row, index) => (
                 <li
                   key={`${row.courseCode}-${row.sectionNo}-${row.dayOfWeek}-${index}`}
-                  className="py-gutter-md flex items-center justify-between gap-gutter-sm"
+                  className={`${index >= 3 ? 'hidden md:flex' : 'flex'} py-gutter-md items-center justify-between gap-gutter-sm`}
                 >
                   <span className="font-body text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
                     {row.courseCode} · {days[row.dayOfWeek] ?? ''} {clock(row.startTime)}–
@@ -230,6 +247,7 @@ export const StaffPortalView: React.FC<StaffPortalViewProps> = ({
         <ChatThreadArea
           lang={lang}
           welcomeText={t.staffChatWelcome}
+          hideWelcomeOnMobile
           messages={messages}
           isLoading={isLoading}
           error={error}
@@ -241,4 +259,3 @@ export const StaffPortalView: React.FC<StaffPortalViewProps> = ({
     </div>
   );
 };
-

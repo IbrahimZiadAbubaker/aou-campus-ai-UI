@@ -99,6 +99,7 @@ export default function App() {
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
+  const [escalateTarget, setEscalateTarget] = useState<ChatMessage | null>(null);
 
   const [conversations, setConversations] = useState<ConversationThread[]>([]);
   const [loadedHistoryKey, setLoadedHistoryKey] = useState<string | null>(null);
@@ -693,7 +694,7 @@ export default function App() {
    * Creates a manual HITL request for an assistant message.
    * Why: the user can ask for a human answer even when the model produced a reply.
    */
-  const handleManualEscalate = async (msg: ChatMessage) => {
+  const handleManualEscalate = async (msg: ChatMessage): Promise<boolean> => {
     const thread = conversations.find((c) => c.messages.some((m) => m.id === msg.id));
     const msgIdx = thread?.messages.findIndex((m) => m.id === msg.id) ?? -1;
     const prevUserMsg =
@@ -711,10 +712,27 @@ export default function App() {
 
     if (error) {
       setChatError(error.message);
-      return;
+      return false;
     }
 
     setEscalatedMsgIds((prev) => ({ ...prev, [msg.id]: true }));
+    const sentNotice = UI_COPY[lang].escalatedNotice;
+    setConversations((prev) =>
+      prev.map((conversation) => ({
+        ...conversation,
+        messages: conversation.messages.map((message) =>
+          message.id === msg.id
+            ? { ...message, escalated: true, escalationReason: sentNotice }
+            : message
+        ),
+      }))
+    );
+    return true;
+  };
+
+  const requestManualEscalate = (msg: ChatMessage) => {
+    setChatError(null);
+    setEscalateTarget(msg);
   };
 
   const handleUpdateHitlStatus = async (
@@ -876,6 +894,7 @@ export default function App() {
                 isDark={isDark}
                 onToggleTheme={toggleTheme}
                 onToggleLang={toggleLang}
+                onHome={() => setView('landing')}
                 onSignOut={handleSignOut}
               />
             </div>
@@ -891,7 +910,7 @@ export default function App() {
             isLoading={chatLoading}
             error={chatError}
             onSendMessage={(text, attachment) => void sendMessage('public', text, attachment)}
-            onEscalateMessage={handleManualEscalate}
+            onEscalateMessage={requestManualEscalate}
             escalatedIds={escalatedMsgIds}
           />
         </div>
@@ -910,7 +929,7 @@ export default function App() {
           onSignOut={handleSignOut}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           onSendMessage={(text, attachment) => void sendMessage('student', text, attachment)}
-          onEscalateMessage={handleManualEscalate}
+          onEscalateMessage={requestManualEscalate}
         />
       )}
 
@@ -930,7 +949,7 @@ export default function App() {
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           onOpenHitlQueue={() => openAdminQueue('new')}
           onSendMessage={(text, attachment) => void sendMessage('staff', text, attachment)}
-          onEscalateMessage={handleManualEscalate}
+          onEscalateMessage={requestManualEscalate}
         />
       )}
 
@@ -998,6 +1017,28 @@ export default function App() {
         />
       )}
 
+      {escalateTarget && (
+        <ConfirmDialog
+          open
+          tone="primary"
+          icon="support_agent"
+          title={lang === 'ar' ? 'إرسال السؤال للمراجعة البشرية؟' : 'Send for human review?'}
+          message={
+            lang === 'ar'
+              ? 'سيتم إرسال هذا السؤال إلى فريق المراجعة في الجامعة. قد يراجعه أحد الموظفين وينشر إجابة موثقة. هل تريد المتابعة؟'
+              : 'This question will be sent to the AOU review team. A staff member may review it and publish a verified answer. Do you want to continue?'
+          }
+          confirmLabel={lang === 'ar' ? 'إرسال للمراجعة' : 'Send for review'}
+          cancelLabel={lang === 'ar' ? 'إلغاء' : 'Cancel'}
+          busyLabel={lang === 'ar' ? 'جارٍ الإرسال…' : 'Sending…'}
+          onCancel={() => setEscalateTarget(null)}
+          onConfirm={async () => {
+            await handleManualEscalate(escalateTarget);
+            setEscalateTarget(null);
+          }}
+        />
+      )}
+
       {deleteTarget && (
         <ConfirmDialog
           open
@@ -1019,4 +1060,3 @@ export default function App() {
     </div>
   );
 }
-

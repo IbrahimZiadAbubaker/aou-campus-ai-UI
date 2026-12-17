@@ -12,6 +12,9 @@ interface ConfirmDialogProps {
   message: string;
   confirmLabel: string;
   cancelLabel: string;
+  busyLabel?: string;
+  icon?: string;
+  tone?: 'danger' | 'primary';
   onConfirm: () => Promise<void> | void;
   onCancel: () => void;
 }
@@ -25,6 +28,9 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   message,
   confirmLabel,
   cancelLabel,
+  busyLabel,
+  icon = 'delete',
+  tone = 'danger',
   onConfirm,
   onCancel,
 }) => {
@@ -41,6 +47,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   }, [open, busy, onCancel]);
 
   if (!open) return null;
+  const isPrimary = tone === 'primary';
 
   const confirm = async () => {
     setBusy(true);
@@ -68,10 +75,14 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       >
         <div className="flex items-start gap-gutter-md">
           <span
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-error/10 text-error flex-shrink-0"
+            className={`inline-flex items-center justify-center w-10 h-10 rounded-full flex-shrink-0 ${
+              isPrimary
+                ? 'bg-light-primary/10 dark:bg-dark-primary/10 text-light-primary dark:text-dark-primary'
+                : 'bg-error/10 text-error'
+            }`}
             aria-hidden="true"
           >
-            <span className="material-symbols-outlined text-[22px]">delete</span>
+            <span className="material-symbols-outlined text-[22px]">{icon}</span>
           </span>
           <div className="flex flex-col gap-gutter-xs min-w-0">
             <h2
@@ -102,9 +113,15 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             type="button"
             onClick={() => void confirm()}
             disabled={busy}
-            className="min-h-[44px] px-gutter-lg rounded bg-error text-white font-label text-label-lg hover:opacity-90 disabled:opacity-50"
+            className={`min-h-[44px] px-gutter-lg rounded font-label text-label-lg hover:opacity-90 disabled:opacity-50 ${
+              isPrimary
+                ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                : 'bg-error text-white'
+            }`}
           >
-            {busy ? (confirmLabel.includes('حذف') ? 'جارٍ الحذف…' : 'Deleting…') : confirmLabel}
+            {busy
+              ? busyLabel ?? (confirmLabel.includes('حذف') ? 'جارٍ الحذف…' : 'Working…')
+              : confirmLabel}
           </button>
         </div>
       </div>

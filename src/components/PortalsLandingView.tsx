@@ -107,14 +107,14 @@ export const PortalsLandingView: React.FC<PortalsLandingViewProps> = ({
 
   return (
     <div className="min-h-dvh flex flex-col justify-between bg-light-surface dark:bg-dark-surface corner-mint-tint">
-      <header className="w-full border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
+      <header className="sticky top-0 z-30 w-full border-b border-light-outline/80 dark:border-dark-outline/80 bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-xl shadow-[0_8px_30px_rgba(15,23,42,0.06)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
         <div className="px-page-mobile md:px-gutter-xl h-14 flex items-center justify-between gap-gutter-sm">
           <div className="flex items-center gap-gutter-sm md:gap-gutter-md min-w-0">
             <span className="inline-flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-headline text-label-sm flex-shrink-0">
               {t.brandShort}
             </span>
             <div className="flex items-baseline gap-gutter-sm min-w-0">
-              <span className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface truncate">
+              <span className="hidden md:inline font-headline text-title-md text-light-on-surface dark:text-dark-on-surface truncate">
                 {t.brandFull}
               </span>
               <span className="hidden lg:inline font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted whitespace-nowrap">
@@ -134,35 +134,44 @@ export const PortalsLandingView: React.FC<PortalsLandingViewProps> = ({
         </div>
       </header>
 
-      <main className="flex-1 w-full max-w-[1120px] mx-auto px-page-mobile md:px-page-desktop py-gutter-xl md:py-section">
-        <section className="flex flex-col items-center text-center gap-gutter-lg md:gap-gutter-xl">
+      <main className="flex-1 w-full max-w-[1120px] mx-auto px-page-mobile md:px-page-desktop pt-gutter-lg pb-gutter-xl md:py-section">
+        <section className="flex flex-col items-center text-center gap-gutter-sm md:gap-gutter-xl">
           <div className="flex flex-col gap-gutter-md max-w-4xl">
-            <h1 className="font-display text-[34px] leading-[1.08] md:text-[54px] md:leading-[1.05] tracking-[-0.04em] text-light-on-surface dark:text-dark-on-surface text-balance">
-              {t.welcomeHubTitle}
+            <p className="font-label text-label-sm uppercase tracking-[0.16em] text-light-primary dark:text-dark-primary">
+              {t.campusLabel}
+            </p>
+            <h1 className="font-display text-[26px] leading-[1.12] md:text-[54px] md:leading-[1.05] tracking-[-0.04em] text-light-on-surface dark:text-dark-on-surface text-balance">
+              <span className="md:hidden">{isRtl ? 'مساعد AOU الذكي' : 'AOU AI Assistant'}</span>
+              <span className="hidden md:inline">{t.welcomeHubTitle}</span>
             </h1>
-            <p className="font-body text-body-lg text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty max-w-2xl mx-auto">
+            <p className="hidden md:block font-body text-body-lg text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty max-w-2xl mx-auto">
               {t.welcomeHubSub}
+            </p>
+            <p className="md:hidden font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty max-w-2xl mx-auto">
+              {isRtl
+                ? 'رفيقك الجامعي الذكي للقبول والبرامج والرسوم والمقررات والخدمات اليومية في الجامعة العربية المفتوحة بالكويت، بالعربية والإنجليزية.'
+                : 'Your bilingual campus companion for admissions, programmes, tuition, courses and daily services at Arab Open University Kuwait.'}
             </p>
           </div>
         </section>
 
-        <section className={`mt-gutter-2xl ${isRtl ? 'text-right' : 'text-left'}`}>
-          <div className="flex items-center justify-between gap-gutter-md mb-gutter-md">
+        <section className={`mt-gutter-lg md:mt-gutter-2xl ${isRtl ? 'text-right' : 'text-left'}`}>
+          <div className="flex items-center justify-between gap-gutter-md mb-gutter-sm md:mb-gutter-md">
             <h2 className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
               {t.navigatePortal}
             </h2>
-            <span className="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            <span className="hidden md:inline font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
               {t.fourPortals}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md md:gap-gutter-lg">
+          <div className="grid grid-cols-2 gap-gutter-sm md:gap-gutter-lg">
             {cards.map((card) => (
               <button
                 key={card.id}
                 type="button"
                 onClick={() => onSelectPortal(card.id)}
-                className={`group flex flex-col justify-between gap-gutter-lg p-gutter-lg md:p-gutter-xl rounded-lg bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline ${
+                className={`group flex flex-col justify-between gap-gutter-sm md:gap-gutter-lg p-gutter-md md:p-gutter-xl rounded-lg bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline ${
                   isRtl ? 'text-right' : 'text-left'
                 } transition-colors duration-state-change hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary`}
               >
@@ -177,41 +186,51 @@ export const PortalsLandingView: React.FC<PortalsLandingViewProps> = ({
                     >
                       <span className="material-symbols-outlined text-[20px]">{card.icon}</span>
                     </span>
-                    <span className="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                    <span className="hidden md:inline font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
                       {isRtl ? card.metaAr : card.metaEn}
                     </span>
                   </div>
                   <h3 className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface pt-gutter-xs">
                     {isRtl ? card.titleAr : card.titleEn}
                   </h3>
-                  <p className="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                  <p className="hidden md:block font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
                     {isRtl ? card.descAr : card.descEn}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between pt-gutter-sm border-t border-light-outline dark:border-dark-outline">
-                  <span className="font-label text-label-lg text-light-primary dark:text-dark-primary">
+                <div className="hidden md:flex items-center justify-between pt-gutter-sm border-t border-light-outline dark:border-dark-outline">
+                  <span className="hidden md:inline font-label text-label-lg text-light-primary dark:text-dark-primary">
                     {isRtl ? card.ctaAr : card.ctaEn}
                   </span>
                   <span className="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary">
-                    {isRtl ? 'arrow_back' : 'arrow_forward'}
+                    {isRtl ? 'chevron_left' : 'chevron_right'}
                   </span>
                 </div>
               </button>
             ))}
           </div>
         </section>
+
+        <div className="mt-gutter-lg md:mt-gutter-2xl border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md md:p-gutter-lg flex items-start gap-gutter-sm bg-light-surface-secondary dark:bg-dark-surface-secondary">
+          <span className="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary flex-shrink-0" aria-hidden="true">
+            verified_user
+          </span>
+          <p className="font-body text-label-sm md:text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            {isRtl
+              ? 'إجابات البوابة العامة مبنية على معرفة موثوقة من الجامعة العربية المفتوحة في الكويت. تتطلب بوابة الطالب والهيئة التدريسية تسجيل الدخول وتطبق وصولاً حسب الصلاحيات.'
+              : 'Public answers are grounded in verified AOU Kuwait knowledge. Student and staff portals require sign-in and apply role-based access to private records.'}
+          </p>
+        </div>
       </main>
 
-      <footer className="px-page-mobile md:px-page-desktop py-gutter-lg border-t border-light-outline dark:border-dark-outline text-center">
+      <footer className="px-page-mobile md:px-page-desktop py-gutter-md md:py-gutter-lg border-t border-light-outline dark:border-dark-outline text-center">
         <p className="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
           {t.footerLine}
         </p>
-        <p className="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted mt-gutter-xs">
+        <p className="hidden md:block font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted mt-gutter-xs">
           {t.footerDeveloper}
         </p>
       </footer>
     </div>
   );
 };
-
